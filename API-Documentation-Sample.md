@@ -35,14 +35,15 @@ As a developer using the Stripe APi, you can:
 You can use the balance request to check what amount is available on credit card...
 #### `GET` operation is possible only for this request!
 
-#### Endpoint for this operation: `{{baseUrl}}/v1/balance`
+#### Endpoint
+Endpoint for this operation: `{{baseUrl}}/v1/balance`
 
 #### Response code will return standard codes
 
-Response code: 
+##### Response code: 
 - `200`: OK
 
-Response body: 
+##### Response body: 
 `{`
     `"object": "balance",`
     `"available": [`
@@ -81,8 +82,8 @@ Response body:
 `}`
 
 
-Headers: 
-Key | Value
+#### Headers: 
+
 
 | **Key**                               | **Value**                                                                                                                                                                                                                          |
 |------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -107,12 +108,15 @@ Key | Value
 | Strict-Transport-Security                | max-age=63072000; includeSubDom                                                                                                                                                                                                     |
 
 
+#### Parameters
+- parameter1 : `string` this is parameter, optional/required, do we have prefix value, enter an example...
 
-- <span style="color:red">`400`</span>: Bad Request
+
+#### Response Code:
+-`400`: Bad Request
 
 Response body: 
 `  `
 
-#### Parameters
-- parameter1 : `string` this is parameter, optional/required, do we have prefix value, enter an example...
+
 
