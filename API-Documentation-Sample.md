@@ -41,7 +41,7 @@ Endpoint for this operation: `{{baseUrl}}/v1/balance`
 #### Response code will return standard codes
 
 ##### Response code: 
-- `200`: OK
+- `200`: `OK`
 
 ##### Response body: 
 `{`
@@ -112,11 +112,47 @@ Endpoint for this operation: `{{baseUrl}}/v1/balance`
 - parameter1 : `string` this is parameter, optional/required, do we have prefix value, enter an example...
 
 
-#### Response Code:
--`400`: Bad Request
+***
 
-Response body: 
-`  `
+#### Response Code:
+-`400`: `Bad Request`
+
+##### Endpoint: `{{baseUrl}}/v1/balance?parameter1=test`
+
+##### Response Body: `{
+    "error": {
+        "code": "parameter_unknown",
+        "doc_url": "https://stripe.com/docs/error-codes/parameter-unknown",
+        "message": "Received unknown parameter: parameter1",
+        "param": "parameter1",
+        "request_log_url": "https://dashboard.stripe.com/test/logs/req_RJw4l6hmLWtTp7?t=1753226534",
+        "type": "invalid_request_error"
+    }
+}`
+
+#### Headers:
+| **Key**                              | **Value**                                                                                                                                                                                                                           |
+|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Server                                 | nginx                                                                                                                                                                                                                                |
+| Date                                   | Tue, 22 Jul 2025 23:22:14 GMT                                                                                                                                                                                                        |
+| Content-Type                           | application/json                                                                                                                                                                                                                     |
+| Content-Length                         | 343                                                                                                                                                                                                                                  |
+| Connection                             | keep-alive                                                                                                                                                                                                                           |
+| Access-Control-Allow-Credentials       | true                                                                                                                                                                                                                                 |
+| Access-Control-Allow-Methods           | GET, HEAD, PUT, PATCH, POST, DELETE                                                                                                                                                                                                  |
+| Access-Control-Allow-Origin            | *                                                                                                                                                                                                                                    |
+| Access-Control-Expose-Headers          | Request-Id, Stripe-Manage-Version, Stripe-Should-Retry, X-Stripe-External-Auth-Required, X-Stripe-Privileged-Session-Required                                                                                                        |
+| Access-Control-Max-Age                 | 300                                                                                                                                                                                                                                  |
+| Cache-Control                          | no-cache, no-store                                                                                                                                                                                                                   |
+| Content-Security-Policy                | base-uri 'none'; default-src 'none'; form-action 'none'; frame-ancestors 'none'; img-src 'self'; script-src 'self' 'report-sample'; style-src 'self'; worker-src 'none'; upgrade-insecure-requests; report-uri https://q.stripe.com/csp-violation?q=vlP3P580aBlj1bXnk70rhLWFT_mmeQ5yEUNTD0zVgZyPRabaDLTprVHnX6VD_Qe4ipCB1aZAi8hNYYtx |
+| Request-Id                             | req_RJw4l6hmLWtTp7                                                                                                                                                                                                                   |
+| Stripe-Version                         | 2025-06-30.basil                                                                                                                                                                                                                     |
+| Vary                                   | Origin                                                                                                                                                                                                                               |
+| X-Stripe-Priority-Routing-Enabled      | true                                                                                                                                                                                                                                 |
+| X-Stripe-Routing-Context-Priority-Tier | api-testmode                                                                                                                                                                                                                         |
+| X-Wc                                   | ABGHIJ                                                                                                                                                                                                                               |
+| Strict-Transport-Security              | max-age=63072000; includeSubDom                                                                                                                                                                                                      |
+
 
 
 
