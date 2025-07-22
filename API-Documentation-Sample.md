@@ -33,9 +33,9 @@ As a developer using the Stripe APi, you can:
 
 ### Balance
 You can use the balance request to check what amount is available on credit card...
-`GET` operation is possible only for this request!
+#### `GET` operation is possible only for this request!
 
-Endpoint for this operation: `{{baseUrl}}/v1/balance`
+#### Endpoint for this operation: `{{baseUrl}}/v1/balance`
 
 #### Response code will return standard codes
 
