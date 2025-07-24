@@ -296,4 +296,11 @@ Some `4xx` errors that could be handled programmatically (e.g., a card is [decli
 | `idempotency_error`     | Idempotency errors occur when an `Idempotency-Key` is re-used on a request that does not match the first request’s API endpoint and parameters.           |
 | `invalid_request_error` | Invalid request errors arise when your request has invalid parameters.                                                                |
 
+✅ Summary
+Endpoint: /v1/balance [Use this endpoint to check available and pending balances.]
+Method: GET
+Authentication: Bearer token using Stripe Secret Key
+Primary Object: Balance
+
+
 _**Author:** Snehil Kusum Tiwari_
