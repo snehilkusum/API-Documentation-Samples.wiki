@@ -2,20 +2,20 @@
 
 ## 📘 Sample Stripe API Documentation
 
-### 🧭 Introduction
+## 🧭 Introduction
 
-## 🧭 What is Stripe API?
+### 🧭 What is Stripe API?
 
 The **Stripe API** is a powerful interface that allows developers to integrate payment processing capabilities into web and mobile applications. It enables **online finance management** for e-commerce platforms and digital businesses.
 
-You can use this API to:
+
+Stripe provides a robust API that allows developers to:
 
 * Manage online payments
 * Handle credit card transactions
 * Monitor balances and refunds
 * Automate payment workflows
-
-Stripe provides a robust API that allows developers to manage payments, subscriptions, customers, and more. In this document, we focus specifically on the **Balance API**, which helps retrieve account funds data including available, pending, and reserved amounts.
+ In this document, we focus specifically on the **Balance API**, which helps retrieve account funds data including available, pending, and reserved amounts.
 
 ---
 
@@ -32,53 +32,41 @@ https://api.stripe.com
 ---
 
 <hr>
-<pre><code class="language-markdown"># 📘 Stripe API Documentation (Balance Endpoint)
-
-
-This page documents how to use the **Stripe API** to **retrieve account balance information** using the `GET /v1/balance` endpoint.
-
-&gt; ⚠️ **Note:** This documentation covers **only the `balance` object** and the **GET request** to fetch available and pending balances from a Stripe account. It does **not cover** other Stripe objects like customers, payments, or charges.
-
-<hr>
 <h2>🧩 Balance Object: Attributes &amp; Description</h2>
 <p>When you call the <code inline="">GET /v1/balance</code> endpoint, the Stripe API returns a <code inline="">balance</code> object. This object represents the current balance of your Stripe account, including available funds, pending transactions, and reserved amounts for refunds or disputes.</p>
 <h3>🧾 Example Response:</h3>
-<pre><code class="language-json">{
+<pre><code class="language-json">
+
+```json
+{
   "object": "balance",
   "available": [
     {
-      "amount": 0,
-      "currency": "cad",
+      "amount": 666670,
+      "currency": "usd",
       "source_types": {
-        "card": 0
+        "card": 666670
       }
+    }
+  ],
+  "connect_reserved": [
+    {
+      "amount": 0,
+      "currency": "usd"
     }
   ],
   "livemode": false,
   "pending": [
     {
-      "amount": 0,
-      "currency": "cad",
+      "amount": 61414,
+      "currency": "usd",
       "source_types": {
-        "card": 0
+        "card": 61414
       }
     }
-  ],
-  "refund_and_dispute_prefunding": {
-    "available": [
-      {
-        "amount": 0,
-        "currency": "cad"
-      }
-    ],
-    "pending": [
-      {
-        "amount": 0,
-        "currency": "cad"
-      }
-    ]
-  }
+  ]
 }
+```
 </code></pre>
 <hr>
 <h3>📚 Attribute Reference</h3>
@@ -101,25 +89,14 @@ refund_and_dispute_prefunding.available[].currency | string | Currency of reserv
 refund_and_dispute_prefunding.pending[].amount | integer | Pending reserved amount not yet available.
 refund_and_dispute_prefunding.pending[].currency | string | Currency of pending reserved funds.
 
+---
 
-<hr>
 <h3>✅ Example Use Case</h3>
-<p>This object is particularly useful when:</p>
-<ul>
-<li>
-<p>You want to <strong>display available balance</strong> for payouts.</p>
-</li>
-<li>
-<p>You need to <strong>monitor pending amounts</strong> before initiating transfers.</p>
-</li>
-<li>
-<p>You want to check if you have enough <strong>funds for refunds or disputes</strong>.</p>
-</li>
-<li>
-<p>You are operating in <strong>multi-currency environments</strong> (e.g., USD, CAD, EUR) and need a breakdown by currency and source type.</p>
-</li>
-</ul>
-<hr>
+<p>This object is particularly useful when:
+- You want to <strong>display available balance</strong> for payouts.
+- You need to <strong>monitor pending amounts</strong> before initiating transfers.
+- You want to check if you have enough <strong>funds for refunds or disputes</strong>.
+- You are operating in <strong>multi-currency environments</strong> (e.g., USD, CAD, EUR) and need a breakdown by currency and source type.</p>
 
 ----
 
@@ -136,34 +113,6 @@ Authentication to the API is performed via [HTTP Basic Auth](http://en.wikipedia
 If you need to authenticate via bearer auth (e.g., for a cross-origin request), use `-H "Authorization: Bearer ,[object Object],"` instead of `-u ,[object Object]`.
 
 Connect the CLI to your Stripe account by logging in to persist your secret key locally. See also [Log in to the CLI](https://docs.stripe.com/stripe-cli#login-account.md).
-
-Use your API key by assigning it to `Stripe.api_key`. The Ruby library will then automatically send this key in each request.
-
-You can also set a per-request key with an option. This is often useful for Connect applications that use multiple API keys during the lifetime of a process. Methods on the returned object reuse the same API key.
-
-Use your API key by assigning it to `stripe.api_key`. The Python library will then automatically send this key in each request.
-
-You can also set a per-request key with an option. This is often useful for Connect applications that use multiple API keys during the lifetime of a process. Methods on the returned object reuse the same API key.
-
-Use your API key by setting it in the initial configuration of `new \Stripe\StripeClient()`. The PHP library will then automatically send this key in each request.
-
-You can also set a per-request key with an option. This is often useful for Connect applications that use multiple API keys during the lifetime of a process. Methods on the returned object reuse the same API key.
-
-Use your API key by assigning it to `Stripe.apiKey`. The Java library will then automatically send this key in each request.
-
-You can also set a per-request key with an option. This is often useful for Connect applications that use multiple API keys during the lifetime of a process.
-
-Use your API key by setting it in the initial configuration of `stripe`. The Node.js library will then automatically send this key in each request.
-
-You can also set a per-request key with an option. This is often useful for Connect applications that use multiple API keys during the lifetime of a process. Methods on the returned object reuse the same API key.
-
-Use your API key by assigning it to `stripe.Key`. The Go library will then automatically send this key in each request.
-
-You can also set a per-request key with an option. This is often useful for Connect applications that use multiple API keys during the lifetime of a process.
-
-Use your API key by assigning it to `StripeConfiguration.ApiKey`. The .NET library will then automatically send this key in each request.
-
-You can also set a per-request key with an option. This is often useful for Connect applications that use multiple API keys during the lifetime of a process.
 
 All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure.md). Calls made over plain HTTP will fail. API requests without authentication will also fail.
 
@@ -195,120 +144,6 @@ var charge = await stripe.charges.retrieve(
 stripe login
 ```
 
-### Global API Key
-
-```ruby
-require 'stripe'
-Stripe.api_key = 'sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw'
-```
-
-### Per-Request API Key
-
-```ruby
-require 'stripe'
-charge = Stripe::Charge.retrieve(
-  'ch_3Ln3cj2eZvKYlo2C1lcnB8f6',
-  {
-    api_key: 'sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw',
-  }
-)
-charge.capture # Uses the same API Key.
-```
-
-### Global API Key
-
-```python
-import stripe
-stripe.api_key = "sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw"
-```
-
-### Per-Request API Key
-
-```python
-import stripe
-charge = stripe.Charge.retrieve(
-  "ch_3Ln3e92eZvKYlo2C0eUfv7bi",
-  api_key="sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw"
-)
-charge.capture() # Uses the same API Key.
-```
-
-### Global API Key
-
-```php
-$stripe = new \Stripe\StripeClient("sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw");
-```
-
-### Per-Request API Key
-
-```php
-$ch = $stripe->charges->retrieve(
-  'ch_3Ln3fO2eZvKYlo2C1kqP3AMr',
-  [],
-  ['api_key' => 'sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw']
-);
-$ch->capture(); // Uses the same API Key.
-```
-
-### Global API Key
-
-```java
-Stripe.apiKey = "sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw";
-```
-
-### Per-Request API Key
-
-```java
-RequestOptions requestOptions = RequestOptions.builder()
-  .setApiKey("sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw")
-  .build();
-
-Charge charge = Charge.retrieve(
-  "ch_3Ln3ga2eZvKYlo2C11iwHdxy",
-  requestOptions,
-);
-
-```
-
-### Global API Key
-
-```go
-stripe.Key = "sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw"
-```
-
-### Per-Request API Key
-
-```go
-params := &stripe.ChargeParams{}
-sc := &client.API{}
-sc.Init("sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw", nil)
-sc.Charges.Get("ch_3Ln3j02eZvKYlo2C0d5IZWuG", params)
-```
-
-### Global API Key
-
-```dotnet
-StripeConfiguration.ApiKey = "sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw";
-```
-
-### Per-Request API Key
-
-```dotnet
-var options = new RequestOptions
-{
-  ApiKey = "sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw"
-};
-var service = new ChargeService();
-Charge charge = service.Get(
-  "ch_3Ln3kB2eZvKYlo2C1YRBr0Ll",
-  options
-);
-```
-
-## Your API Key
-
-Your test mode secret key is included in all the examples here, so you can test any example right away. Only you can see this value.
-
 ----
 ## 🔐 How to Generate Your Stripe Secret Key
 
@@ -335,16 +170,9 @@ All Stripe API requests use the following base URL:
 </code></pre>
 <p><a href="https://api.stripe.com/">https://api.stripe.com</a></p>
 <pre><code>
+
 ---
 
-## 🔐 Authentication
-
-Use **Bearer Token authentication** by passing your secret key in the `Authorization` header:
-
-```http
-Authorization: Bearer sk_test_...
-</code></pre>
-<hr>
 <h2>🧪 Endpoint: GET /v1/balance</h2>
 <p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account.</p>
 <h3>🔹 Request:</h3>
@@ -409,132 +237,18 @@ refund_and_dispute_prefunding.available[].amount | integer | Available reserved 
 refund_and_dispute_prefunding.pending[].amount | integer | Reserved amount still pending.
 currency | string | ISO currency code.
 
+---
 
-<hr>
 <h2>✅ Use Cases</h2>
-<ul>
-<li>
-<p>Track your Stripe <strong>account balances</strong> across multiple currencies.</p>
-</li>
-<li>
-<p>Determine if there are enough funds for <strong>payouts, refunds, or settlements</strong>.</p>
-</li>
-<li>
-<p>Differentiate between <strong>available vs pending vs reserved</strong> funds.</p>
-</li>
-</ul>
-<hr>
+<p> - Track your Stripe <strong>account balances</strong> across multiple currencies.
+- Determine if there are enough funds for <strong>payouts, refunds, or settlements</strong>.
+- Differentiate between <strong>available vs pending vs reserved</strong> funds.
+</p>
 
----
-
-```markdown
-# 📘 Stripe API Documentation (Balance Endpoint)
-
-
-
-This page documents how to use the **Stripe API** to **retrieve account balance information** using the `GET /v1/balance` endpoint.
-
-> ⚠️ **Note:** This documentation covers **only the `balance` object** and the **GET request** to fetch available and pending balances from a Stripe account. It does **not cover** other Stripe objects like customers, payments, or charges.
-
----
-
-## 🧭 What is Stripe API?
-
-Stripe provides a robust API that allows developers to manage payments, subscriptions, customers, and more. In this document, we focus specifically on the **Balance API**, which helps retrieve account funds data including available, pending, and reserved amounts.
-
----
-
-## 🔐 How to Generate Your Stripe Secret Key
-
-Before you can make requests to the Stripe API, you need to generate a **secret API key**.
-
-### 🧑‍💻 Steps to Get Your Secret Key:
-
-1. Go to [https://dashboard.stripe.com/login](https://dashboard.stripe.com/login) and log in to your developer account.
-2. Navigate to **Developers → API keys** in the left-hand sidebar.
-3. Under **Standard keys**, you will find:
-   - **Publishable key** (used on frontend)
-   - **Secret key** (used on backend or server-side requests)
-4. Click **Reveal live key token** or use the **test key** to start development.
-
-> 🛡️ **Keep your secret key confidential.** Do not expose it in frontend code or version control.
-
----
-
-## 🔗 Base URL
-
-All Stripe API requests use the following base URL:
-
-```
-
-[https://api.stripe.com/](https://api.stripe.com)
-
-````
-
----
-
-## 🔐 Authentication
-
-Use **Bearer Token authentication** by passing your secret key in the `Authorization` header:
-
-```http
-Authorization: Bearer sk_test_...
-````
 
 ---
 
 ## 🧪 Endpoint: GET /v1/balance
-
-Use this endpoint to check the **available**, **pending**, and **reserved** balances of your Stripe account.
-
-### 🔹 Request:
-
-```http
-GET https://api.stripe.com/v1/balance
-```
-
----
-
-## 🧾 Example Response
-
-```json
-{
-  "object": "balance",
-  "available": [
-    {
-      "amount": 0,
-      "currency": "cad",
-      "source_types": {
-        "card": 0
-      }
-    }
-  ],
-  "livemode": false,
-  "pending": [
-    {
-      "amount": 0,
-      "currency": "cad",
-      "source_types": {
-        "card": 0
-      }
-    }
-  ],
-  "refund_and_dispute_prefunding": {
-    "available": [
-      {
-        "amount": 0,
-        "currency": "cad"
-      }
-    ],
-    "pending": [
-      {
-        "amount": 0,
-        "currency": "cad"
-      }
-    ]
-  }
-}
-```
 
 ---
 
@@ -703,4 +417,87 @@ GET {{baseUrl}}/v1/balance?parameter1=test
 | Strict-Transport-Security              | max-age=63072000; includeSubDom                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ---
+
+# Errors
+
+Stripe uses conventional HTTP response codes to indicate the success or failure of an API request. In general: Codes in the `2xx` range indicate success. Codes in the `4xx` range indicate an error that failed given the information provided (e.g., a required parameter was omitted, a charge failed, etc.). Codes in the `5xx` range indicate an error with Stripe’s servers (these are rare).
+
+Some `4xx` errors that could be handled programmatically (e.g., a card is [declined](https://docs.stripe.com/declines.md)) include an [error code](https://docs.stripe.com/error-codes.md) that briefly explains the error reported.
+
+## Attributes
+
+- `advice_code` (string, nullable)
+  For card errors resulting from a card issuer decline, a short string indicating [how to proceed with an error](https://docs.stripe.com/docs/declines#retrying-issuer-declines.md) if they provide one.
+
+- `charge` (string, nullable)
+  For card errors, the ID of the failed charge.
+
+- `code` (string, nullable)
+  For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/docs/error-codes.md) reported.
+
+- `decline_code` (string, nullable)
+  For card errors resulting from a card issuer decline, a short string indicating the [card issuer’s reason for the decline](https://docs.stripe.com/docs/declines#issuer-declines.md) if they provide one.
+
+- `doc_url` (string, nullable)
+  A URL to more information about the [error code](https://docs.stripe.com/docs/error-codes.md) reported.
+
+- `message` (string, nullable)
+  A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+
+- `network_advice_code` (string, nullable)
+  For card errors resulting from a card issuer decline, a 2 digit code which indicates the advice given to merchant by the card network on how to proceed with an error.
+
+- `network_decline_code` (string, nullable)
+  For card errors resulting from a card issuer decline, a brand specific 2, 3, or 4 digit code which indicates the reason the authorization failed.
+
+- `param` (string, nullable)
+  If the error is parameter-specific, the parameter related to the error. For example, you can use this to display a message near the correct form field.
+
+- `payment_intent` (object, nullable)
+  The [PaymentIntent object](https://docs.stripe.com/docs/api/payment_intents/object.md) for errors returned on a request involving a PaymentIntent.
+
+- `payment_method` (object, nullable)
+  The [PaymentMethod object](https://docs.stripe.com/docs/api/payment_methods/object.md) for errors returned on a request involving a PaymentMethod.
+
+- `payment_method_type` (string, nullable)
+  If the error is specific to the type of payment method, the payment method type that had a problem. This field is only populated for invoice-related errors.
+
+- `request_log_url` (string, nullable)
+  A URL to the request log entry in your dashboard.
+
+- `setup_intent` (object, nullable)
+  The [SetupIntent object](https://docs.stripe.com/docs/api/setup_intents/object.md) for errors returned on a request involving a SetupIntent.
+
+- `source` (object, nullable)
+  The [source object](https://docs.stripe.com/docs/api/sources/object.md) for errors returned on a request involving a source.
+
+- `type` (enum)
+  The type of error returned. One of `api_error`, `card_error`, `idempotency_error`, or `invalid_request_error`
+Possible enum values:
+  - `api_error`
+  - `card_error`
+  - `idempotency_error`
+  - `invalid_request_error`
+
+### HTTP Status Code Summary
+
+| 200                | OK                         | Everything worked as expected.                                                                   |
+| ------------------ | -------------------------- | ------------------------------------------------------------------------------------------------ |
+| 400                | Bad Request                | The request was unacceptable, often due to missing a required parameter.                         |
+| 401                | Unauthorized               | No valid API key provided.                                                                       |
+| 402                | Request Failed             | The parameters were valid but the request failed.                                                |
+| 403                | Forbidden                  | The API key doesn’t have permissions to perform the request.                                     |
+| 404                | Not Found                  | The requested resource doesn’t exist.                                                            |
+| 409                | Conflict                   | The request conflicts with another request (perhaps due to using the same idempotent key).       |
+| 424                | External Dependency Failed | The request couldn’t be completed due to a failure in a dependency external to Stripe.           |
+| 429                | Too Many Requests          | Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
+| 500, 502, 503, 504 | Server Errors              | Something went wrong on Stripe’s end. (These are rare.)                                          |
+
+### Error Types
+
+| `api_error`             | API errors cover any other type of problem (e.g., a temporary problem with Stripe’s servers), and are extremely uncommon.                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `card_error`            | Card errors are the most common type of error you should expect to handle. They result when the user enters a card that can’t be charged for some reason. |
+| `idempotency_error`     | Idempotency errors occur when an `Idempotency-Key` is re-used on a request that does not match the first request’s API endpoint and parameters.           |
+| `invalid_request_error` | Invalid request errors arise when your request has invalid parameters.                                                                                    |
 _**Author:** Snehil Kusum Tiwari_
