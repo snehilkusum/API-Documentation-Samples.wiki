@@ -68,10 +68,6 @@ var charge = await stripe.charges.retrieve(
 );
 ```
 
-```plaintext
-stripe login
-```
-
 ----
 ## 🔐 How to Generate Your Stripe Secret Key
 
@@ -97,12 +93,13 @@ Before you can make requests to the Stripe API, you need to generate a **secret 
 <h2>🧩 Balance Object: Attributes &amp; Description</h2>
 <p>When you call the <code inline="">GET /v1/balance</code> endpoint, the Stripe API returns a <code inline="">balance</code> object. This object represents the current balance of your Stripe account, including available funds, pending transactions, and reserved amounts for refunds or disputes.</p>
 
-## 🔹 HTTP Request
+## 🔹 HTTP Request: `GET`
 
-<h2>🧪 Endpoint: GET /v1/balance</h2>
+<h2>🧪 Endpoint: `GET /v1/balance` </h2>
 <p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account.</p>
+
 ```
-GET {{baseUrl}}/v1/balance
+`GET `{{baseUrl}}/v1/balance
 ```
 
 ### 🧾 Example: Check Credit Card Balance
@@ -110,12 +107,12 @@ GET {{baseUrl}}/v1/balance
 ### 🔸 Response Code
 
 ```
-200 OK
+`200` OK
 ```
 
 ### 🔸 Response Body (Success)
 
-<pre><code class="language-http">GET https://api.stripe.com/v1/balance
+<pre><code class="language-http"> `GET` https://api.stripe.com/v1/balance </code></pre>
 <h3>🧾 Example Response:</h3>
 <pre><code class="language-json">
 
@@ -212,26 +209,20 @@ refund_and_dispute_prefunding.pending[].currency | string | Currency of pending 
 
 ## ❌ Error Example
 
-<h2>🧪 Endpoint: GET {{baseUrl}}/v1/balance?parameter1=test</h2>
-<p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account by passing a parameter named parameter1=test.</p>
-```
-GET {{baseUrl}}/v1/balance?parameter1=test
-```
+<h2>🧪 Endpoint: `GET {{baseUrl}}/v1/balance?parameter1=test`</h2>
+<p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account by passing a parameter named `parameter1=test`.</p>
+
 
 ### 🧾 Example: Check Credit Card Balance <strong>❗ Invalid Parameter</strong>
 ### 🔸 Response Code
 
 ```
-400 Bad Request
+`400` Bad Request
 ```
 
 ### 🔸 Response Body (Error)
 
-<pre><code class="language-http">GET https://api.stripe.com/v1/balance
-<h3>🧾 Example Response:</h3>
-<pre>
-
-<pre><code class="language-http">GET https://api.stripe.com/v1/balance?parameter1=test
+<pre><code class="language-http"> `GET` https://api.stripe.com/v1/balance?parameter1=test </code></pre>
 <h3>🧾 Example Response Error:</h3>
 <pre><code class="language-json">
 
@@ -246,6 +237,7 @@ GET {{baseUrl}}/v1/balance?parameter1=test
     "type": "invalid_request_error"
   }
 }
+
 ```
 </code></pre>
 
@@ -284,23 +276,24 @@ Some `4xx` errors that could be handled programmatically (e.g., a card is [decli
 
 ## HTTP Status Code Summary
 
-| 200                | OK                         | Everything worked as expected.                                                                   |
-| ------------------ | -------------------------- | ------------------------------------------------------------------------------------------------ |
-| 400                | Bad Request                | The request was unacceptable, often due to missing a required parameter.                         |
-| 401                | Unauthorized               | No valid API key provided.                                                                       |
-| 402                | Request Failed             | The parameters were valid but the request failed.                                                |
-| 403                | Forbidden                  | The API key doesn’t have permissions to perform the request.                                     |
-| 404                | Not Found                  | The requested resource doesn’t exist.                                                            |
-| 409                | Conflict                   | The request conflicts with another request (perhaps due to using the same idempotent key).       |
-| 424                | External Dependency Failed | The request couldn’t be completed due to a failure in a dependency external to Stripe.           |
-| 429                | Too Many Requests          | Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
-| 500, 502, 503, 504 | Server Errors              | Something went wrong on Stripe’s end. (These are rare.)                                          |
+| `200 `               | OK                         | Everything worked as expected.                                                                   |
+| ------------------ | -------------------------- | ------------------------------------------------------------------------------------- |
+| `400  `              | Bad Request                | The request was unacceptable, often due to missing a required parameter.                         |
+| `401  `              | Unauthorized               | No valid API key provided.                                                                       |
+| `402`                | Request Failed             | The parameters were valid but the request failed.                                                |
+| `403  `              | Forbidden                  | The API key doesn’t have permissions to perform the request.                                     |
+| `404 `               | Not Found                  | The requested resource doesn’t exist.                                                            |
+| `409   `             | Conflict                   | The request conflicts with another request (perhaps due to using the same idempotent key).|
+| `424`                | External Dependency Failed | The request couldn’t be completed due to a failure in a dependency external to Stripe.           |
+| `429 `               | Too Many Requests          | Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
+| `500, 502, 503, 504` | Server Errors              | Something went wrong on Stripe’s end. (These are rare.)                                          |
 
 ## Error Types
 
-| `api_error`             | API errors cover any other type of problem (e.g., a temporary problem with Stripe’s servers), and are extremely uncommon.                                 |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `api_error`             | API errors cover any other type of problem (e.g., a temporary problem with Stripe’s servers), and are extremely uncommon. |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------|
 | `card_error`            | Card errors are the most common type of error you should expect to handle. They result when the user enters a card that can’t be charged for some reason. |
 | `idempotency_error`     | Idempotency errors occur when an `Idempotency-Key` is re-used on a request that does not match the first request’s API endpoint and parameters.           |
-| `invalid_request_error` | Invalid request errors arise when your request has invalid parameters.                                                                                    |
+| `invalid_request_error` | Invalid request errors arise when your request has invalid parameters.                                                                |
+
 _**Author:** Snehil Kusum Tiwari_
