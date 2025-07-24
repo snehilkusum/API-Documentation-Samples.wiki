@@ -1,10 +1,10 @@
 ---
 
-## 📘 Sample Stripe API Documentation
+# 📘 Sample Stripe API Documentation: Balance Object with Get request.
 
 ## 🧭 Introduction
 
-### 🧭 What is Stripe API?
+### What is Stripe API?
 
 The **Stripe API** is a powerful interface that allows developers to integrate payment processing capabilities into web and mobile applications. It enables **online finance management** for e-commerce platforms and digital businesses.
 
@@ -15,42 +15,29 @@ Stripe provides a robust API that allows developers to:
 * Handle credit card transactions
 * Monitor balances and refunds
 * Automate payment workflows
- In this document, we focus specifically on the **Balance API**, which helps retrieve account funds data including available, pending, and reserved amounts.
 
----
-
-## 🔗 Base URL
-
-All Stripe API requests use the following base URL:
-
-</code></pre>
-<p><a href="https://api.stripe.com/">https://api.stripe.com</a></p>
-<pre><code>
+In this document, we focus specifically on the **Balance API**, which helps retrieve account funds data including available, pending, and reserved amounts.
 
 ---
 
 ### 🔗 How to Connect to the Stripe API
+All Stripe API requests use the following base URL to connect::
 
-To connect with the Stripe API, use the following **base URL**:
+#### 🔗 Base URL
 
 ```
 https://api.stripe.com
 ```
-
 > ✅ **Note:** You must register for a developer account at [https://stripe.com/](https://stripe.com) to obtain your API keys and enable access to the endpoints.
 
 ---
 
-# Authentication
+## Authentication
 
 The Stripe API uses [API keys](https://docs.stripe.com/keys.md) to authenticate requests. You can view and manage your API keys in [the Stripe Dashboard](https://dashboard.stripe.com/login?redirect=/apikeys.md).
-
 Test mode secret keys have the prefix `sk_test_` and live mode secret keys have the prefix `sk_live_`. Alternatively, you can use [restricted API keys](https://docs.stripe.com/keys#limit-access.md) for granular permissions.
-
 Your API keys carry many privileges, so be sure to keep them secure! Do not share your secret API keys in publicly accessible areas such as GitHub, client-side code, and so forth.
-
 Authentication to the API is performed via [HTTP Basic Auth](http://en.wikipedia.org/wiki/Basic_access_authentication.md). Provide your API key as the basic auth username value. You do not need to provide a password.
-
 If you need to authenticate via bearer auth (e.g., for a cross-origin request), use `-H "Authorization: Bearer ,[object Object],"` instead of `-u ,[object Object]`.
 
 Connect the CLI to your Stripe account by logging in to persist your secret key locally. See also [Log in to the CLI](https://docs.stripe.com/stripe-cli#login-account.md).
@@ -90,10 +77,10 @@ stripe login
 
 Before you can make requests to the Stripe API, you need to generate a **secret API key**.
 
+
 ### 🧑‍💻 Steps to Get Your Secret Key:
 
 1. Go to [https://dashboard.stripe.com/login](https://dashboard.stripe.com/login) and log in to your developer account.
-
 2. Navigate to **Developers → API keys** in the left-hand sidebar.
 3. Under **Standard keys**, you will find:
    - **Publishable key** (used on frontend)
@@ -104,16 +91,13 @@ Before you can make requests to the Stripe API, you need to generate a **secret 
 
 ---
 
-
-<hr>
-
+# 💳 Functionality Overview
 ## 🧪 Requests and Responses
-
-### 💳 Functionality Overview
-
 
 <h2>🧩 Balance Object: Attributes &amp; Description</h2>
 <p>When you call the <code inline="">GET /v1/balance</code> endpoint, the Stripe API returns a <code inline="">balance</code> object. This object represents the current balance of your Stripe account, including available funds, pending transactions, and reserved amounts for refunds or disputes.</p>
+
+## 🔹 HTTP Request
 
 <h2>🧪 Endpoint: GET /v1/balance</h2>
 <p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account.</p>
@@ -121,9 +105,7 @@ Before you can make requests to the Stripe API, you need to generate a **secret 
 GET {{baseUrl}}/v1/balance
 ```
 
-### 🔹 HTTP Request
-
-## 🧾 Example: Check Credit Card Balance
+### 🧾 Example: Check Credit Card Balance
 
 ### 🔸 Response Code
 
@@ -169,6 +151,7 @@ GET {{baseUrl}}/v1/balance
 ```
 </code></pre>
 <hr>
+
 <h3>📚 Attribute Reference</h3>
 
 Attribute | Type | Description
@@ -229,14 +212,13 @@ refund_and_dispute_prefunding.pending[].currency | string | Currency of pending 
 
 ## ❌ Error Example
 
-### ❗ Invalid Parameter
-
-**Endpoint:**
-
+<h2>🧪 Endpoint: GET {{baseUrl}}/v1/balance?parameter1=test</h2>
+<p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account by passing a parameter named parameter1=test.</p>
 ```
 GET {{baseUrl}}/v1/balance?parameter1=test
 ```
 
+### 🧾 Example: Check Credit Card Balance <strong>❗ Invalid Parameter</strong>
 ### 🔸 Response Code
 
 ```
@@ -244,6 +226,14 @@ GET {{baseUrl}}/v1/balance?parameter1=test
 ```
 
 ### 🔸 Response Body (Error)
+
+<pre><code class="language-http">GET https://api.stripe.com/v1/balance
+<h3>🧾 Example Response:</h3>
+<pre>
+
+<pre><code class="language-http">GET https://api.stripe.com/v1/balance?parameter1=test
+<h3>🧾 Example Response Error:</h3>
+<pre><code class="language-json">
 
 ```json
 {
@@ -257,6 +247,7 @@ GET {{baseUrl}}/v1/balance?parameter1=test
   }
 }
 ```
+</code></pre>
 
 ### 🔸 Response Headers
 
@@ -290,62 +281,8 @@ Stripe uses conventional HTTP response codes to indicate the success or failure 
 
 Some `4xx` errors that could be handled programmatically (e.g., a card is [declined](https://docs.stripe.com/declines.md)) include an [error code](https://docs.stripe.com/error-codes.md) that briefly explains the error reported.
 
-## Attributes
 
-- `advice_code` (string, nullable)
-  For card errors resulting from a card issuer decline, a short string indicating [how to proceed with an error](https://docs.stripe.com/docs/declines#retrying-issuer-declines.md) if they provide one.
-
-- `charge` (string, nullable)
-  For card errors, the ID of the failed charge.
-
-- `code` (string, nullable)
-  For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/docs/error-codes.md) reported.
-
-- `decline_code` (string, nullable)
-  For card errors resulting from a card issuer decline, a short string indicating the [card issuer’s reason for the decline](https://docs.stripe.com/docs/declines#issuer-declines.md) if they provide one.
-
-- `doc_url` (string, nullable)
-  A URL to more information about the [error code](https://docs.stripe.com/docs/error-codes.md) reported.
-
-- `message` (string, nullable)
-  A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
-
-- `network_advice_code` (string, nullable)
-  For card errors resulting from a card issuer decline, a 2 digit code which indicates the advice given to merchant by the card network on how to proceed with an error.
-
-- `network_decline_code` (string, nullable)
-  For card errors resulting from a card issuer decline, a brand specific 2, 3, or 4 digit code which indicates the reason the authorization failed.
-
-- `param` (string, nullable)
-  If the error is parameter-specific, the parameter related to the error. For example, you can use this to display a message near the correct form field.
-
-- `payment_intent` (object, nullable)
-  The [PaymentIntent object](https://docs.stripe.com/docs/api/payment_intents/object.md) for errors returned on a request involving a PaymentIntent.
-
-- `payment_method` (object, nullable)
-  The [PaymentMethod object](https://docs.stripe.com/docs/api/payment_methods/object.md) for errors returned on a request involving a PaymentMethod.
-
-- `payment_method_type` (string, nullable)
-  If the error is specific to the type of payment method, the payment method type that had a problem. This field is only populated for invoice-related errors.
-
-- `request_log_url` (string, nullable)
-  A URL to the request log entry in your dashboard.
-
-- `setup_intent` (object, nullable)
-  The [SetupIntent object](https://docs.stripe.com/docs/api/setup_intents/object.md) for errors returned on a request involving a SetupIntent.
-
-- `source` (object, nullable)
-  The [source object](https://docs.stripe.com/docs/api/sources/object.md) for errors returned on a request involving a source.
-
-- `type` (enum)
-  The type of error returned. One of `api_error`, `card_error`, `idempotency_error`, or `invalid_request_error`
-Possible enum values:
-  - `api_error`
-  - `card_error`
-  - `idempotency_error`
-  - `invalid_request_error`
-
-### HTTP Status Code Summary
+## HTTP Status Code Summary
 
 | 200                | OK                         | Everything worked as expected.                                                                   |
 | ------------------ | -------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -359,7 +296,7 @@ Possible enum values:
 | 429                | Too Many Requests          | Too many requests hit the API too quickly. We recommend an exponential backoff of your requests. |
 | 500, 502, 503, 504 | Server Errors              | Something went wrong on Stripe’s end. (These are rare.)                                          |
 
-### Error Types
+## Error Types
 
 | `api_error`             | API errors cover any other type of problem (e.g., a temporary problem with Stripe’s servers), and are extremely uncommon.                                 |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
