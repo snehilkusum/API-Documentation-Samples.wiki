@@ -19,6 +19,16 @@ Stripe provides a robust API that allows developers to:
 
 ---
 
+## 🔗 Base URL
+
+All Stripe API requests use the following base URL:
+
+</code></pre>
+<p><a href="https://api.stripe.com/">https://api.stripe.com</a></p>
+<pre><code>
+
+---
+
 ### 🔗 How to Connect to the Stripe API
 
 To connect with the Stripe API, use the following **base URL**:
@@ -31,9 +41,99 @@ https://api.stripe.com
 
 ---
 
+# Authentication
+
+The Stripe API uses [API keys](https://docs.stripe.com/keys.md) to authenticate requests. You can view and manage your API keys in [the Stripe Dashboard](https://dashboard.stripe.com/login?redirect=/apikeys.md).
+
+Test mode secret keys have the prefix `sk_test_` and live mode secret keys have the prefix `sk_live_`. Alternatively, you can use [restricted API keys](https://docs.stripe.com/keys#limit-access.md) for granular permissions.
+
+Your API keys carry many privileges, so be sure to keep them secure! Do not share your secret API keys in publicly accessible areas such as GitHub, client-side code, and so forth.
+
+Authentication to the API is performed via [HTTP Basic Auth](http://en.wikipedia.org/wiki/Basic_access_authentication.md). Provide your API key as the basic auth username value. You do not need to provide a password.
+
+If you need to authenticate via bearer auth (e.g., for a cross-origin request), use `-H "Authorization: Bearer ,[object Object],"` instead of `-u ,[object Object]`.
+
+Connect the CLI to your Stripe account by logging in to persist your secret key locally. See also [Log in to the CLI](https://docs.stripe.com/stripe-cli#login-account.md).
+
+All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure.md). Calls made over plain HTTP will fail. API requests without authentication will also fail.
+
+```sh
+curl https://api.stripe.com/v1/charges \
+  -u sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw:
+# The colon prevents curl from asking for a password.
+```
+
+### Global API Key
+
+```javascript
+const Stripe = require('stripe');
+const stripe = Stripe('sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw');
+```
+
+### Per-Request API Key
+
+```javascript
+var charge = await stripe.charges.retrieve(
+  'ch_3LiiC52eZvKYlo2C1da66ZSQ',
+  {
+    apiKey: 'sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw'
+  }
+);
+```
+
+```plaintext
+stripe login
+```
+
+----
+## 🔐 How to Generate Your Stripe Secret Key
+
+Before you can make requests to the Stripe API, you need to generate a **secret API key**.
+
+### 🧑‍💻 Steps to Get Your Secret Key:
+
+1. Go to [https://dashboard.stripe.com/login](https://dashboard.stripe.com/login) and log in to your developer account.
+
+2. Navigate to **Developers → API keys** in the left-hand sidebar.
+3. Under **Standard keys**, you will find:
+   - **Publishable key** (used on frontend)
+   - **Secret key** (used on backend or server-side requests)
+4. Click **Reveal live key token** or use the **test key** to start development.
+
+&gt; 🛡️ **Keep your secret key confidential.** Do not expose it in frontend code or version control.
+
+---
+
+
 <hr>
+
+## 🧪 Requests and Responses
+
+### 💳 Functionality Overview
+
+
 <h2>🧩 Balance Object: Attributes &amp; Description</h2>
 <p>When you call the <code inline="">GET /v1/balance</code> endpoint, the Stripe API returns a <code inline="">balance</code> object. This object represents the current balance of your Stripe account, including available funds, pending transactions, and reserved amounts for refunds or disputes.</p>
+
+<h2>🧪 Endpoint: GET /v1/balance</h2>
+<p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account.</p>
+```
+GET {{baseUrl}}/v1/balance
+```
+
+### 🔹 HTTP Request
+
+## 🧾 Example: Check Credit Card Balance
+
+### 🔸 Response Code
+
+```
+200 OK
+```
+
+### 🔸 Response Body (Success)
+
+<pre><code class="language-http">GET https://api.stripe.com/v1/balance
 <h3>🧾 Example Response:</h3>
 <pre><code class="language-json">
 
@@ -100,240 +200,6 @@ refund_and_dispute_prefunding.pending[].currency | string | Currency of pending 
 
 ----
 
-# Authentication
-
-The Stripe API uses [API keys](https://docs.stripe.com/keys.md) to authenticate requests. You can view and manage your API keys in [the Stripe Dashboard](https://dashboard.stripe.com/login?redirect=/apikeys.md).
-
-Test mode secret keys have the prefix `sk_test_` and live mode secret keys have the prefix `sk_live_`. Alternatively, you can use [restricted API keys](https://docs.stripe.com/keys#limit-access.md) for granular permissions.
-
-Your API keys carry many privileges, so be sure to keep them secure! Do not share your secret API keys in publicly accessible areas such as GitHub, client-side code, and so forth.
-
-Authentication to the API is performed via [HTTP Basic Auth](http://en.wikipedia.org/wiki/Basic_access_authentication.md). Provide your API key as the basic auth username value. You do not need to provide a password.
-
-If you need to authenticate via bearer auth (e.g., for a cross-origin request), use `-H "Authorization: Bearer ,[object Object],"` instead of `-u ,[object Object]`.
-
-Connect the CLI to your Stripe account by logging in to persist your secret key locally. See also [Log in to the CLI](https://docs.stripe.com/stripe-cli#login-account.md).
-
-All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure.md). Calls made over plain HTTP will fail. API requests without authentication will also fail.
-
-```sh
-curl https://api.stripe.com/v1/charges \
-  -u sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw:
-# The colon prevents curl from asking for a password.
-```
-
-### Global API Key
-
-```javascript
-const Stripe = require('stripe');
-const stripe = Stripe('sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw');
-```
-
-### Per-Request API Key
-
-```javascript
-var charge = await stripe.charges.retrieve(
-  'ch_3LiiC52eZvKYlo2C1da66ZSQ',
-  {
-    apiKey: 'sk_test_51RnldHROvpfI1pPNe8vgG9uHYYkkg80SR0KsVKHLyCqQoQfOXcH8ITSagoVlzFWCySOlUHwAzdVYmjz6aeki0gGt00plSgrjHw'
-  }
-);
-```
-
-```plaintext
-stripe login
-```
-
-----
-## 🔐 How to Generate Your Stripe Secret Key
-
-Before you can make requests to the Stripe API, you need to generate a **secret API key**.
-
-### 🧑‍💻 Steps to Get Your Secret Key:
-
-1. Go to [https://dashboard.stripe.com/login](https://dashboard.stripe.com/login) and log in to your developer account.
-
-2. Navigate to **Developers → API keys** in the left-hand sidebar.
-3. Under **Standard keys**, you will find:
-   - **Publishable key** (used on frontend)
-   - **Secret key** (used on backend or server-side requests)
-4. Click **Reveal live key token** or use the **test key** to start development.
-
-&gt; 🛡️ **Keep your secret key confidential.** Do not expose it in frontend code or version control.
-
----
-
-## 🔗 Base URL
-
-All Stripe API requests use the following base URL:
-
-</code></pre>
-<p><a href="https://api.stripe.com/">https://api.stripe.com</a></p>
-<pre><code>
-
----
-
-<h2>🧪 Endpoint: GET /v1/balance</h2>
-<p>Use this endpoint to check the <strong>available</strong>, <strong>pending</strong>, and <strong>reserved</strong> balances of your Stripe account.</p>
-<h3>🔹 Request:</h3>
-<pre><code class="language-http">GET https://api.stripe.com/v1/balance
-</code></pre>
-<hr>
-<h2>🧾 Example Response</h2>
-<pre><code class="language-json">{
-  "object": "balance",
-  "available": [
-    {
-      "amount": 0,
-      "currency": "cad",
-      "source_types": {
-        "card": 0
-      }
-    }
-  ],
-  "livemode": false,
-  "pending": [
-    {
-      "amount": 0,
-      "currency": "cad",
-      "source_types": {
-        "card": 0
-      }
-    }
-  ],
-  "refund_and_dispute_prefunding": {
-    "available": [
-      {
-        "amount": 0,
-        "currency": "cad"
-      }
-    ],
-    "pending": [
-      {
-        "amount": 0,
-        "currency": "cad"
-      }
-    ]
-  }
-}
-</code></pre>
-<hr>
-<h2>📚 Attribute Reference</h2>
-
-Attribute | Type | Description
--- | -- | --
-object | string | Always "balance" – identifies the type of the object returned.
-available | array | Balances available for immediate use or payout. Each item represents a currency.
-available[].amount | integer | Amount in the smallest currency unit (e.g., cents for USD/CAD).
-available[].currency | string | ISO currency code (e.g., cad, usd).
-available[].source_types.card | integer | Amount available from card payments.
-livemode | boolean | true for live mode, false for test mode.
-pending | array | Funds not yet available (e.g., due to settlement delays).
-pending[].amount | integer | Amount pending in smallest unit.
-pending[].currency | string | Currency code for pending funds.
-pending[].source_types.card | integer | Amount pending from card transactions.
-refund_and_dispute_prefunding | object | Reserved amounts for refunds and disputes.
-refund_and_dispute_prefunding.available[].amount | integer | Available reserved amount.
-refund_and_dispute_prefunding.pending[].amount | integer | Reserved amount still pending.
-currency | string | ISO currency code.
-
----
-
-<h2>✅ Use Cases</h2>
-<p> - Track your Stripe <strong>account balances</strong> across multiple currencies.
-- Determine if there are enough funds for <strong>payouts, refunds, or settlements</strong>.
-- Differentiate between <strong>available vs pending vs reserved</strong> funds.
-</p>
-
-
----
-
-## 🧪 Endpoint: GET /v1/balance
-
----
-
-## 📚 Attribute Reference
-
-| **Attribute**                                      | **Type** | **Description**                                                                  |
-| -------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
-| `object`                                           | string   | Always `"balance"` – identifies the type of the object returned.                 |
-| `available`                                        | array    | Balances available for immediate use or payout. Each item represents a currency. |
-| `available[].amount`                               | integer  | Amount in the smallest currency unit (e.g., cents for USD/CAD).                  |
-| `available[].currency`                             | string   | ISO currency code (e.g., `cad`, `usd`).                                          |
-| `available[].source_types.card`                    | integer  | Amount available from card payments.                                             |
-| `livemode`                                         | boolean  | `true` for live mode, `false` for test mode.                                     |
-| `pending`                                          | array    | Funds not yet available (e.g., due to settlement delays).                        |
-| `pending[].amount`                                 | integer  | Amount pending in smallest unit.                                                 |
-| `pending[].currency`                               | string   | Currency code for pending funds.                                                 |
-| `pending[].source_types.card`                      | integer  | Amount pending from card transactions.                                           |
-| `refund_and_dispute_prefunding`                    | object   | Reserved amounts for refunds and disputes.                                       |
-| `refund_and_dispute_prefunding.available[].amount` | integer  | Available reserved amount.                                                       |
-| `refund_and_dispute_prefunding.pending[].amount`   | integer  | Reserved amount still pending.                                                   |
-| `currency`                                         | string   | ISO currency code.                                                               |
-
----
-
-## ✅ Use Cases
-
-* Track your Stripe **account balances** across multiple currencies.
-* Determine if there are enough funds for **payouts, refunds, or settlements**.
-* Differentiate between **available vs pending vs reserved** funds.
-
----
-
-## 🧪 Requests and Responses
-
-### 💳 Functionality Overview
-
-As a developer using the Stripe API, you can:
-
-* Retrieve credit card balance
-* Initiate payments
-* Issue refunds
-* Handle disputes
-
----
-
-## 🧾 Example: Check Credit Card Balance
-
-### 🔹 HTTP Request
-
-```
-GET {{baseUrl}}/v1/balance
-```
-
-### 🔸 Response Code
-
-```
-200 OK
-```
-
-### 🔸 Response Body (Success)
-
-```json
-{
-  "object": "balance",
-  "available": [
-    {
-      "amount": 0,
-      "currency": "cad",
-      "source_types": { "card": 0 }
-    }
-  ],
-  "livemode": false,
-  "pending": [
-    {
-      "amount": 0,
-      "currency": "cad",
-      "source_types": { "card": 0 }
-    }
-  ],
-  "refund_and_dispute_prefunding": {
-    "available": [{ "amount": 0, "currency": "cad" }],
-    "pending": [{ "amount": 0, "currency": "cad" }]
-  }
-}
-```
 
 ### 🔸 Response Headers
 
