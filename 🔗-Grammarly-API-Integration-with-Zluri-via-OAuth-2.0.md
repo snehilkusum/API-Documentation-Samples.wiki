@@ -65,181 +65,6 @@
 <blockquote>
 <p>⚠️ <strong>Note</strong>: Keep these secure. Do not expose them in client-side code.</p>
 </blockquote>
-<hr>
-<h2>🔁 Step 2: Get OAuth Access Token</h2>
-<p>Use the following <code inline="">curl</code> command to obtain an <strong>Access Token</strong>:</p>
-<pre><code class="language-bash">curl -X POST https://auth.grammarly.com/v4/api/oauth2/token \
-  -d "grant_type=client_credentials" \
-  -d "client_id=YOUR_CLIENT_ID" \
-  -d "client_secret=YOUR_CLIENT_SECRET" \
-  -d "scope=analytics-api:read users-api:read scores-api:write"
-</code></pre>
-<h3>✅ Example Response</h3>
-<pre><code class="language-json">{
-  "access_token": "YOUR_ACCESS_TOKEN",
-  "token_type": "bearer",
-  "expires_in": 3600,
-  ...
-}
-</code></pre>
-<p>Use the <code inline="">access_token</code> in the Authorization header as:<br>
-<code inline="">Authorization: Bearer YOUR_ACCESS_TOKEN</code></p>
-<hr>
-<h2>🔍 Step 3: Use Grammarly APIs</h2>
-<h3>📈 A. Analytics API</h3>
-<p>Retrieve Grammarly usage statistics for licensed users.</p>
-<p><strong>Endpoint:</strong></p>
-<pre><code class="language-http">GET https://api.grammarly.com/ecosystem/api/v2/analytics/users
-</code></pre>
-<p><strong>Example:</strong></p>
-<pre><code class="language-bash">curl -X GET \
-'https://api.grammarly.com/ecosystem/api/v2/analytics/users?limit=10&amp;date_from=2024-10-01&amp;date_to=2024-10-10' \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
-</code></pre>
-<h3>🔄 Response:</h3>
-<p>Returns usage data like:</p>
-<ul>
-<li>
-<p>Days Active</p>
-</li>
-<li>
-<p>Sessions Count</p>
-</li>
-<li>
-<p>Sessions Improved %</p>
-</li>
-<li>
-<p>Prompt Count</p>
-</li>
-</ul>
-<hr>
-<h3>👥 B. License Management API</h3>
-<h4>➤ List Users</h4>
-<pre><code class="language-http">GET https://api.grammarly.com/ecosystem/api/v1/users
-</code></pre>
-<h4>➤ Delete a User</h4>
-<pre><code class="language-http">DELETE https://api.grammarly.com/ecosystem/api/v1/users/{userId}
-</code></pre>
-<h4>➤ List Invitees</h4>
-<pre><code class="language-http">GET https://api.grammarly.com/ecosystem/api/v1/invitees
-</code></pre>
-<h4>➤ Delete an Invitee</h4>
-<pre><code class="language-http">DELETE https://api.grammarly.com/ecosystem/api/v1/invitees/{inviteeId}
-</code></pre>
-<hr>
-<h3>✍️ C. Writing Score API</h3>
-<ol>
-<li>
-<p><strong>Create a score request:</strong></p>
-</li>
-</ol>
-<pre><code class="language-http">POST https://api.grammarly.com/ecosystem/api/v2/scores
-</code></pre>
-<pre><code class="language-json">{
-  "filename": "example.docx"
-}
-</code></pre>
-<ol start="2">
-<li>
-<p><strong>Upload file (within 120 seconds):</strong></p>
-</li>
-</ol>
-<pre><code class="language-bash">curl -T example.docx "&lt;file_upload_url_from_previous_step&gt;"
-</code></pre>
-<ol start="3">
-<li>
-<p><strong>Get score results:</strong></p>
-</li>
-</ol>
-<pre><code class="language-http">GET https://api.grammarly.com/ecosystem/api/v2/scores/{score_request_id}
-</code></pre>
-<h3>📊 Score Components:</h3>
-<ul>
-<li>
-<p><code inline="">general_score</code></p>
-</li>
-<li>
-<p><code inline="">correctness</code></p>
-</li>
-<li>
-<p><code inline="">clarity</code></p>
-</li>
-<li>
-<p><code inline="">delivery</code></p>
-</li>
-<li>
-<p><code inline="">engagement</code></p>
-</li>
-</ul>
-<hr>
-<h2>🧪 Supported File Types</h2>
-
-Format | Extension | MIME Type
--- | -- | --
-Microsoft Word | .doc / .docx | application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document
-OpenDocument | .odt | application/vnd.oasis.opendocument.text
-Text | .txt | text/plain
-Rich Text | .rtf | application/rtf
-
-
-<blockquote>
-<p>🧠 Use exponential backoff for 429 (Rate Limit Exceeded) responses.</p>
-</blockquote>
-<hr>
-<h2>📚 References</h2>
-<ul>
-<li>
-<p><a href="https://developer.grammarly.com/">Grammarly Developer Docs</a></p>
-</li>
-<li>
-<p><a href="https://zluri.com/integrations/">Zluri Integrations</a></p>
-</li>
-<li>
-<p><a href="https://oauth.net/2/">OAuth 2.0 Specification</a></p>
-</li>
-</ul>
-<hr>
-
----
-
-# 🔗 Grammarly API Integration with Zluri (OAuth 2.0)
-
-## 📋 Overview
-
-This guide helps **Zluri administrators** integrate **Grammarly** via the **OAuth 2.0** authentication method. After completing the setup, you'll be able to:
-
-* 📊 Retrieve Grammarly usage data using the **Analytics API**
-* 👥 Manage licenses and user data via the **License Management API**
-* ✍️ Score user-generated documents through the **Writing Score API**
-
----
-
-## ✅ Prerequisites
-
-Before starting, ensure the following:
-
-* Grammarly **Enterprise** or **Education** subscription
-* Admin privileges in Grammarly dashboard
-* Zluri admin account with access to the **Integrations** panel
-
----
-
-## 🔐 Step 1: Create OAuth 2.0 Credentials in Grammarly
-
-1. Log into your **Grammarly Admin Panel**.
-2. Go to: `Organization > OAuth 2.0 Credentials`
-3. Click **Add Credential**
-4. Name the credential (e.g., `Zluri Integration`)
-5. Select the scopes:
-
-   * `analytics-api`
-   * `users-api`
-   * `scores-api`
-6. Click **Create**
-7. Copy your **Client ID** and **Client Secret**
-
-> ⚠️ **Note**: Keep these secure. Do not expose them in client-side code.
-
 ---
 
 ## 🔁 Step 2: Get OAuth Access Token
@@ -391,5 +216,20 @@ GET https://api.grammarly.com/ecosystem/api/v2/scores/{score_request_id}
 > 🧠 Use exponential backoff for 429 (Rate Limit Exceeded) responses.
 
 ---
+<hr>
+<h2>📚 References</h2>
+<ul>
+<li>
+<p><a href="https://developer.grammarly.com/">Grammarly Developer Docs</a></p>
+</li>
+<li>
+<p><a href="https://zluri.com/integrations/">Zluri Integrations</a></p>
+</li>
+<li>
+<p><a href="https://oauth.net/2/">OAuth 2.0 Specification</a></p>
+</li>
+</ul>
+<hr>
+
 Got questions? Feel free to [submit a ticket](https://support.zluri.com/support/tickets/new) or contact us directly at support@zluri.com.
 
