@@ -199,7 +199,6 @@ Rich Text | .rtf | application/rtf
 </li>
 </ul>
 <hr>
-<p>Would you like me to turn this into a downloadable <code inline="">README.md</code> file or host it on a GitHub Gist for sharing?</p></body></html>Perfect! Below is your **GitHub-style README / Wiki version** of the **Grammarly API Integration with Zluri** guide, written in clean Markdown and fully formatted for clarity and usability on GitHub Wiki pages or public/internal repositories.
 
 ---
 
