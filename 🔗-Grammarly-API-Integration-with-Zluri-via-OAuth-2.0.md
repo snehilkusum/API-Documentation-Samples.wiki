@@ -1,5 +1,4 @@
 <hr>
-<h1>🔗 Grammarly API Integration with Zluri (OAuth 2.0)</h1>
 <h2>📋 Overview</h2>
 <p>This guide helps <strong>Zluri administrators</strong> integrate <strong>Grammarly</strong> via the <strong>OAuth 2.0</strong> authentication method. After completing the setup, you'll be able to:</p>
 <ul>
