@@ -1,6 +1,6 @@
 <hr>
 <h2>📋 Overview</h2>
-<p>This guide helps <strong>Zluri administrators</strong> integrate <strong>Grammarly</strong> via the <strong>OAuth 2.0</strong> authentication method. After completing the setup, you'll be able to:</p>
+<p>This guide helps <strong>Zluri administrators</strong> integrate <strong>Grammarly</strong> via the <strong>OAuth 2.0 Set up via API Tokens (REST API calls)</strong> authentication method. After completing the setup, you'll be able to:</p>
 <ul>
 <li>
 <p>📊 Retrieve Grammarly usage data using the <strong>Analytics API</strong></p>
